@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Simple E-Commerce — Filters & Search</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <h1>ShopEase</h1>
+    <p class="tag">Search and filter demo</p>
+  </header>
+
+  <main class="container">
+    <section class="controls">
+      <div class="control-row">
+        <input id="searchInput" type="search" placeholder="Search products, descriptions..." />
+        <select id="sortSelect">
+          <option value="relevance">Relevance</option>
+          <option value="price-asc">Price: low → high</option>
+          <option value="price-desc">Price: high → low</option>
+        </select>
+      </div>
+
+      <div class="filters">
+        <div class="filter-block">
+          <h3>Categories</h3>
+          <div id="categories"></div>
+        </div>
+
+        <div class="filter-block">
+          <h3>Price</h3>
+          <div class="price-row">
+            <label>Min <input id="minPrice" type="number" min="0" /></label>
+            <label>Max <input id="maxPrice" type="number" min="0" /></label>
+          </div>
+          <button id="clearFilters">Clear Filters</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="products">
+      <div id="productCount" class="count"></div>
+      <div id="productList" class="product-list"></div>
+        <div id="pagination" class="pagination"></div>
+    </section>
+  </main>
+
+    <!-- Product details modal -->
+    <div id="productModal" class="modal" aria-hidden="true">
+      <div class="modal-backdrop" id="modalBackdrop"></div>
+      <div class="modal-content" role="dialog" aria-modal="true">
+        <button class="modal-close" id="modalClose">×</button>
+        <img id="modalImage" src="" alt="" />
+        <div class="modal-body">
+          <h2 id="modalTitle"></h2>
+          <p id="modalDesc"></p>
+          <div class="modal-meta">
+            <span id="modalCategory" class="badge"></span>
+            <span id="modalPrice" class="price"></span>
+          </div>
+          <div style="margin-top:1rem">
+            <button id="modalAdd" class="btn">Add to cart</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  <footer class="site-footer">Built as a demo — open <code>index.html</code> in your browser.</footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
